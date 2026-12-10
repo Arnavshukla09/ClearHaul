@@ -1,0 +1,13 @@
+.env
+.env.*
+.venv
+**/node_modules
+tmp-assessment
+.impeccable
+fs-assessment-spotter.pdf
+test-results
+playwright-report
+**/__pycache__
+**/test_*.py
+ASSESSMENT_PLAN.md
+API_CONTRACT.md
