@@ -145,6 +145,10 @@ On macOS/Linux, replace `.\.venv\Scripts\python.exe` with `.venv/bin/python`. My
 
 `vercel.json` configures a Django deployment and frontend build. **A Vercel preview has not been verified, and no production deployment is claimed.** Configure secrets only as server environment variables, then verify the API, built assets, live route request, map, and mobile layout on the actual preview before release. A walkthrough outline is in [docs/LOOM_GUIDE.md](docs/LOOM_GUIDE.md).
 
+Python runtime dependencies are declared in `requirements.txt`. Ruff and Mypy use `ruff.toml` and `mypy.ini`; keeping these settings separate avoids Vercel treating a tool-only `pyproject.toml` as the dependency manifest and skipping the runtime requirements.
+
+The root `manage.py` delegates local commands to `backend/manage.py`. Vercel discovers the backend directory so it resolves `clearhaul.wsgi.application` to the correct file.
+
 Request throttles, outbound budgets, and caches use process-local memory. They reset on restarts and do not coordinate across workers or serverless instances. **They are not an account-wide quota or spending ceiling.** Keep provider billing disabled where possible, configure provider-side restrictions/quotas, and inspect actual account usage before sharing a public deployment. Public endpoints are anonymous; this is a bounded prototype, not a hardened multi-user service.
 
 Live routing depends on provider availability, account entitlement, and route feasibility. Three distinct alternatives are not guaranteed for every trip. The app does not fabricate a third route or silently switch providers. Basemap tile errors surface a notice while route data remains accessible. No truck navigation, closures, official warning coverage, vehicle-specific legality, or real-world safety outcome is guaranteed.
